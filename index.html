@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVILS CLAN | Blood Strike Hub</title>
+    <style>
+        /* --- THEME & VARIABLES --- */
+        :root {
+            --bg-dark: #0a0a0d;
+            --bg-card: #121217;
+            --primary: #e61c1c; /* Blood Red */
+            --primary-hover: #b31010;
+            --accent: #ffd700; /* Gold accents */
+            --text-main: #f5f5f7;
+            --text-muted: #808090;
+            --success: #00ff66;
+            --danger: #ff1c1c;
+            --border: #1f1f28;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Impact', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: rgba(10, 10, 13, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(230, 28, 28, 0.6);
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 600;
+            font-family: 'Segoe UI', sans-serif;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(180deg, rgba(10, 10, 13, 0.6) 0%, rgba(10, 10, 13, 1) 100%), 
+                        url('https://images.unsplash.com/photo-1612287230202-1bf1d85d1bdf?q=80&w=2071') center/cover;
+            padding: 7rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            letter-spacing: 4px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(230, 28, 28, 0.8);
+        }
+
+        .hero p {
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 2px;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(230, 28, 28, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 25px rgba(230, 28, 28, 0.6);
+        }
+
+        /* --- LAYOUT STRUCTURE --- */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- SECTION HEADINGS --- */
+        .section-title {
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--primary);
+            padding-left: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        /* --- WAR CARDS --- */
+        .war-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s;
+        }
+
+        .war-card:hover {
+            transform: translateX(4px);
+            background-color: #16161d;
+            border-color: #2a2a35;
+        }
+
+        .clan-team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 30%;
+        }
+
+        .clan-label {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .clan-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 0.3rem;
+            text-align: center;
+        }
+
+        .evils-team {
+            color: var(--primary);
+            text-shadow: 0 0 5px rgba(230, 28, 28, 0.3);
+        }
+
+        .vs-score {
+            text-align: center;
+            width: 40%;
+        }
+
+        .score-display {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 0.2rem;
+        }
+
+        .score-win {
+            color: var(--success);
+            text-shadow: 0 0 8px rgba(0, 255, 102, 0.2);
+        }
+
+        .score-lose {
+            color: var(--danger);
+            text-shadow: 0 0 8px rgba(255, 28, 28, 0.2);
+        }
+
+        .match-meta {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 0.15rem 0.6rem;
+            font-size: 0.7rem;
+            font-weight: 800;
+            border-radius: 3px;
+            text-transform: uppercase;
+            margin-top: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-win {
+            background-color: rgba(0, 255, 102, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .badge-lose {
+            background-color: rgba(255, 28, 28, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        /* --- ADMIN FORM PANEL --- */
+        .admin-panel {
+            background: linear-gradient(135deg, #121217 0%, #1a1a21 100%);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 4px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .admin-panel h3 {
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 0.7rem;
+            color: white;
+            font-size: 0.95rem;
+            font-family: 'Segoe UI', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* --- BOOKING SIDEBAR --- */
+        .booking-sidebar {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--accent);
+            border-radius: 4px;
+            padding: 2rem;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .booking-sidebar h3 {
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            letter-spacing: 1.5px;
+            font-size: 1.5rem;
+        }
+
+        .booking-sidebar p {
+            font-family: 'Segoe UI', sans-serif;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: black;
+            padding: 1rem 2rem;
+            border-radius: 3px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1000;
+            font-family: 'Segoe UI', sans-serif;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2.5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.85rem;
+            margin-top: 4rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast">Completed Successfully!</div>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo"><span>EVILS</span> CLAN</div>
+            <nav>
+                <a href="#war-history" class="active">War Records</a>
+                <a href="#challenge">Book a Scrim</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>UNLEASH THE <span>EVILS</span></h1>
+        <p>Dominating Blood Strike Squad Scrims & Tournaments</p>
+        <a href="#challenge" class="btn">Challenge Us</a>
+    </section>
+
+    <div class="container">
+        
+        <main>
+            <div class="admin-panel">
+                <h3>Post Scrim Result (Admin Panel)</h3>
+                <form id="resultForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="oppName">Opponent Clan Name</label>
+                            <input type="text" id="oppName" class="form-control" placeholder="e.g., Strike Elite" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gameMode">Game Mode</label>
+                            <input type="text" id="gameMode" class="form-control" placeholder="e.g., Squad Fight / Battle Royale" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ourScore">Evils Score / Points</label>
+                            <input type="number" id="ourScore" class="form-control" placeholder="4" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="oppScore">Opponent Score / Points</label>
+                            <input type="number" id="oppScore" class="form-control" placeholder="1" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Publish Score</button>
+                </form>
+            </div>
+
+            <h2 class="section-title" id="war-history">Blood Strike War Logs</h2>
+            <div id="warResultsContainer">
+                </div>
+        </main>
+
+        <aside class="booking-sidebar" id="challenge">
+            <h3>Book a War</h3>
+            <p>
+                Think your squad has the reflexes to face us? Fill out this challenge sheet. Our Leaders will respond via Discord or Game ID.
+            </p>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="challengerClan">Your Clan Name</label>
+                    <input type="text" id="challengerClan" class="form-control" placeholder="e.g., Shadow Force" required>
+                </div>
+                <div class="form-group">
+                    <label for="scrimMode">Match Mode</label>
+                    <select id="scrimMode" class="form-control" required>
+                        <option value="Squad Fight (5v5)">Squad Fight (5v5)</option>
+                        <option value="Battle Royale (Custom Room)">Battle Royale (Custom Room)</option>
+                        <option value="Hot Zone">Hot Zone</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="warDate">Target Date</label>
+                        <input type="date" id="warDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bestOf">Format</label>
+                        <select id="bestOf" class="form-control">
+                            <option value="Best of 3">Best of 3</option>
+                            <option value="Best of 5">Best of 5</option>
+                            <option value="Single Match">Single Match</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="challengerContact">Contact ID (Discord or Game UID)</label>
+                    <input type="text" id="challengerContact" class="form-control" placeholder="e.g., StrikeLeader#999" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; background-color: var(--accent); color: #000;">Book War Match</button>
+            </form>
+        </aside>
+
+    </div>
+
+    <footer>
+        &copy; 2026 EVILS CLAN | Blood Strike Division. All rights secured.
+    </footer>
+
+    <script>
+        // Pre-seeded clan history
+        let warRecords = [
+            { opponent: "Reaper Squad", game: "Squad Fight", ourScore: 4, oppScore: 2, date: "2026-07-12" },
+            { opponent: "Viper Division", game: "Battle Royale", ourScore: 1, oppScore: 0, date: "2026-07-08" },
+            { opponent: "Apex Alliance", game: "Squad Fight", ourScore: 2, oppScore: 4, date: "2026-07-01" }
+        ];
+
+        const warContainer = document.getElementById('warResultsContainer');
+        const resultForm = document.getElementById('resultForm');
+        const bookingForm = document.getElementById('bookingForm');
+        const toast = document.getElementById('toast');
+
+        // Draw war historical cards onto page
+        function renderWarRecords() {
+            warContainer.innerHTML = '';
+            
+            warRecords.forEach(record => {
+                const isWin = record.ourScore > record.oppScore;
+                const resultBadge = isWin ? '<span class="badge badge-win">Victory</span>' : '<span class="badge badge-lose">Defeat</span>';
+                const scoreClass = isWin ? 'score-win' : 'score-lose';
+                
+                const cardHTML = `
+                    <div class="war-card">
+                        <div class="clan-team">
+                            <span class="clan-label">Host</span>
+                            <span class="clan-name evils-team">EVILS</span>
+                        </div>
+                        <div class="vs-score">
+                            <div class="score-display ${scoreClass}">${record.ourScore} - ${record.oppScore}</div>
+                            <div class="match-meta">${record.game} | ${record.date}</div>
+                            <div>${resultBadge}</div>
+                        </div>
+                        <div class="clan-team">
+                            <span class="clan-label">Opponent</span>
+                            <span class="clan-name">${record.opponent}</span>
+                        </div>
+                    </div>
+                `;
+                warContainer.innerHTML += cardHTML;
+            });
+        }
+
+        // Action when posting a new score (Admin Panel)
+        resultForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const opponent = document.getElementById('oppName').value;
+            const game = document.getElementById('gameMode').value;
+            const ourScore = parseInt(document.getElementById('ourScore').value);
+            const oppScore = parseInt(document.getElementById('oppScore').value);
+            const today = new Date().toISOString().split('T')[0];
+
+            warRecords.unshift({
+                opponent,
+                game,
+                ourScore,
+                oppScore,
+                date: today
+            });
+
+            renderWarRecords();
+            resultForm.reset();
+            showToast("Result recorded in database!", "var(--success)");
+        });
+
+        // Action when a rival clan challenges Evils
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const challenger = document.getElementById('challengerClan').value;
+            showToast(`Challenge logged! Evils vs ${challenger} is scheduled.`, "var(--accent)");
+            bookingForm.reset();
+        });
+
+        // Trigger notification system
+        function showToast(message, color) {
+            toast.innerText = message;
+            toast.style.backgroundColor = color;
+            toast.style.color = color === "var(--accent)" ? "black" : "white";
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 4000);
+        }
+
+        // Initialize display list
+        renderWarRecords();
+    </script>
+</body>
+</html>
+
